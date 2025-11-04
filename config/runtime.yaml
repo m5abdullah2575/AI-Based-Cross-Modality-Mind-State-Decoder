@@ -1,0 +1,37 @@
+device:
+  use_gpu: true
+  cuda_device: 0
+
+streamlit:
+  host: "0.0.0.0"
+  port: 5000
+  
+camera:
+  device_id: 0
+  fps: 30
+  width: 640
+  height: 480
+  
+microphone:
+  sample_rate: 16000
+  chunk_size: 1024
+  channels: 1
+  
+arduino:
+  enabled: true
+  port: "auto"  # or specify like "/dev/ttyUSB0" or "COM3"
+  baud_rate: 9600
+  led_colors:
+    Calm: "#00FF00"      # Green
+    Happy: "#FFFF00"     # Yellow
+    Focused: "#0000FF"   # Blue
+    Stressed: "#FFA500"  # Orange
+    Anxious: "#800080"   # Purple
+    Angry: "#FF0000"     # Red
+    Deceptive: "#FF00FF" # Magenta
+
+inference:
+  batch_size: 1
+  face_interval_frames: 5  # Process every 5th frame
+  audio_window_seconds: 1.5
+  smoothing_alpha: 0.7  # Exponential smoothing factor

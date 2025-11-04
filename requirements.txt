@@ -1,0 +1,46 @@
+# Core ML/DL Frameworks
+tensorflow>=2.13.0
+torch>=2.0.0
+transformers>=4.30.0
+
+# Computer Vision
+opencv-python-headless>=4.8.0
+pillow>=10.0.0
+
+# Audio Processing
+librosa>=0.10.0
+soundfile>=0.12.0
+pyaudio>=0.2.13
+
+# NLP
+nltk>=3.8.0
+sentencepiece>=0.1.99
+
+# Data Processing
+numpy>=1.24.0
+pandas>=2.0.0
+scikit-learn>=1.3.0
+
+# Web Framework
+streamlit>=1.28.0
+streamlit-webrtc>=0.47.0
+
+# Hardware Integration
+pyserial>=3.5
+
+# Utilities
+python-dotenv>=1.0.0
+pyyaml>=6.0.0
+requests>=2.31.0
+tqdm>=4.66.0
+matplotlib>=3.7.0
+seaborn>=0.12.0
+
+# Dataset APIs
+kaggle>=1.5.16
+huggingface-hub>=0.17.0
+datasets>=2.14.0
+
+# Optional: For model optimization
+onnx>=1.14.0
+onnxruntime>=1.15.0

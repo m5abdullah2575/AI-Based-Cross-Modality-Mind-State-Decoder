@@ -1,0 +1,30 @@
+face:
+  dataset: "FER2013"
+  source: "kaggle"
+  path: "datasets/raw/fer2013"
+  processed_path: "datasets/processed/fer2013"
+  image_size: [48, 48]
+  classes: ["Angry", "Disgust", "Fear", "Happy", "Sad", "Surprise", "Neutral"]
+  
+voice:
+  dataset: "RAVDESS"
+  source: "huggingface"
+  path: "datasets/raw/ravdess"
+  processed_path: "datasets/processed/ravdess"
+  sample_rate: 16000
+  duration: 3.0
+  classes: ["neutral", "calm", "happy", "sad", "angry", "fearful", "disgust", "surprised"]
+
+text:
+  dataset: "GoEmotions"
+  source: "huggingface"
+  path: "datasets/raw/goemotions"
+  processed_path: "datasets/processed/goemotions"
+  max_length: 128
+  
+fusion:
+  mind_states: ["Calm", "Angry", "Focused", "Stressed", "Anxious", "Happy", "Deceptive"]
+  embedding_dims:
+    face: 1280
+    voice: 768
+    text: 768
