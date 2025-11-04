@@ -1,0 +1,93 @@
+You are an expert AI engineer. Build a complete Python project called 
+"AI-Based Cross-Modality Mind State Decoder" that fuses three modalities — 
+Face (video), Voice (audio), and Text (spoken words) — to predict a person’s 
+mental state such as Calm, Angry, Focused, Stressed, Anxious, Happy, or Deceptive.
+
+🧩 PROJECT REQUIREMENTS:
+
+1️⃣ FACE EMOTION ANALYSIS (Computer Vision)
+- Use EfficientNet-B0 or MobileNetV3 for facial emotion detection.
+- Input: Webcam or pre-recorded face images.
+- Output: Facial emotion embedding vector.
+- Library: TensorFlow/Keras + OpenCV.
+- Dataset: FER2013 or AffectNet (load automatically if possible).
+
+2️⃣ VOICE EMOTION ANALYSIS (Audio Processing)
+- Convert voice input to Mel-Spectrograms using Librosa.
+- Train a CNN model to classify basic emotions or extract audio embeddings.
+- Alternatively, load a pretrained model like Wav2Vec2.0 (Hugging Face).
+- Output: Audio embedding vector.
+- Dataset: RAVDESS or IEMOCAP.
+
+3️⃣ TEXT SENTIMENT + INTENT ANALYSIS (NLP)
+- Use DistilBERT or RoBERTa-base for text-based emotion or intent detection.
+- Input: Text transcript of speech (sample sentences or transcripts).
+- Output: Text embedding vector.
+- Dataset: Use a sample emotion dataset or HuggingFace dataset.
+
+4️⃣ MULTI-MODAL FUSION (ANN LAYER)
+- Concatenate the embeddings from face, voice, and text.
+- Build a neural network:
+    Dense(256, ReLU) → Dropout(0.3)
+    Dense(128, ReLU) → Dense(64, ReLU)
+    Output: Softmax(7) for 7 mind states
+- Loss: categorical_crossentropy
+- Optimizer: Adam (lr=0.0001)
+
+5️⃣ OUTPUT CLASSES
+["Calm", "Angry", "Focused", "Stressed", "Anxious", "Happy", "Deceptive"]
+
+6️⃣ FRONTEND DEMO (Streamlit)
+- Create a Streamlit web app that:
+    - Lets user record/upload video, audio, and text
+    - Runs each modality’s model
+    - Displays detected Mind State with confidence percentage
+    - Optional: Display a color-changing LED ring or animation based on the mood
+
+7️⃣ FOLDER STRUCTURE
+project/
+│
+├── face_model/
+│   ├── train_face_model.py
+│   └── face_utils.py
+│
+├── voice_model/
+│   ├── train_voice_model.py
+│   └── voice_utils.py
+│
+├── text_model/
+│   ├── train_text_model.py
+│   └── text_utils.py
+│
+├── fusion_model/
+│   ├── fusion_network.py
+│
+├── datasets/
+│   └── (placeholder for sample datasets)
+│
+├── app/
+│   └── streamlit_app.py
+│
+└── requirements.txt
+
+8️⃣ REQUIREMENTS
+tensorflow
+torch
+transformers
+opencv-python
+librosa
+numpy
+pandas
+scikit-learn
+matplotlib
+streamlit
+
+9️⃣ IMPLEMENTATION NOTES
+- Write modular, commented, and reusable code.
+- Use sample datasets if full datasets not available.
+- Each model should output embeddings to be combined by fusion ANN.
+- If a GPU is detected, enable GPU acceleration.
+- Add a Streamlit demo at the end to visualize the output.
+
+10️⃣ GOAL
+Generate the full working project with clean code, ready to run locally or in Replit.
